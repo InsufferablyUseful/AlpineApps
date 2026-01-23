@@ -10,5 +10,3 @@ echo "@testing http://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/re
 apk update && apk upgrade
 
 grep -v '^#' ./boxkit.packages | xargs apk add
-#Install bitwarden-cli
-npm install -g @bitwarden/cli
