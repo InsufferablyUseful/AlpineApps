@@ -18,7 +18,7 @@ jobs:
     name: Build and push image
     runs-on: ubuntu-24.04
     permissions:
-      contents: write
+      contents: read
       packages: write
       id-token: write
     strategy:
@@ -47,13 +47,6 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y qemu-user-static
-
-      - name: Login to GitHub Container Registry
-        uses: docker/login-action@5e57cd118135c172c3672efd75eb46360885c0ef # v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
 
       # Build image using Buildah action
       - name: Build Image
